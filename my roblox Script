@@ -1,0 +1,90 @@
+local Rayfield = loadstring(game:HttpGet('https://githubusercontent.com'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Suna hub / Premium Hub",
+   LoadingTitle = "砂hub Loading...",
+   LoadingSubtitle = "by uryuu5271",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   KeySystem = false
+})
+
+local Tab1 = Window:CreateTab("Main (プレイヤー機能)", 4483345998)
+
+Tab1:CreateButton({
+   Name = "Speed 200",
+   Callback = function()
+      local player = game.Players.LocalPlayer
+      if player.Character and player.Character:FindFirstChild("Humanoid") then
+         player.Character.Humanoid.WalkSpeed = 200
+      end
+   end,
+})
+
+Tab1:CreateButton({
+   Name = "Jump 150",
+   Callback = function()
+      local player = game.Players.LocalPlayer
+      if player.Character and player.Character:FindFirstChild("Humanoid") then
+         player.Character.Humanoid.UseJumpPower = true
+         player.Character.Humanoid.JumpPower = 150
+      end
+   end,
+})
+
+Tab1:CreateButton({
+   Name = "Infinite Health",
+   Callback = function()
+      local char = game.Players.LocalPlayer.Character
+      if char and char:FindFirstChild("Humanoid") then
+         local ff = Instance.new("ForceField")
+         ff.Parent = char
+         char.Humanoid.MaxHealth = math.huge
+         char.Humanoid.Health = math.huge
+      end
+   end,
+})
+
+Tab1:CreateButton({
+   Name = "Shift Hitbox Up",
+   Callback = function()
+      local char = game.Players.LocalPlayer.Character
+      if char and char:FindFirstChild("HumanoidRootPart") then
+         char.HumanoidRootPart.CFrame = char.HumanoidRootPart.CFrame * CFrame.new(0, 100, 0)
+      end
+   end,
+})
+
+local NoclipConnection
+Tab1:CreateToggle({
+   Name = "Noclip",
+   CurrentValue = false,
+   Flag = "NoclipToggle",
+   Callback = function(Value)
+      if Value then
+         NoclipConnection = game:GetService("RunService").Stepped:Connect(function()
+            local char = game.Players.LocalPlayer.Character
+            if char then
+               for _, part in pairs(char:GetDescendants()) do
+                  if part:IsA("BasePart") then
+                     part.CanCollide = false
+                  end
+               end
+            end
+         end)
+      else
+         if NoclipConnection then
+            NoclipConnection:Disconnect()
+            NoclipConnection = nil
+         end
+      end
+   end,
+})
+
+Rayfield:Notify({
+   Title = "砂hub",
+   Content = "正常に起動しました！",
+   Duration = 5,
+   Image = 4483345998,
+})
